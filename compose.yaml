@@ -1,0 +1,51 @@
+services:
+  master:
+    build: .
+    image: dfss-local
+    command: ["./build/dfss", "master", "9000", "/state/metadata.txt"]
+    volumes:
+      - masterdata:/state
+  node1:
+    image: dfss-local
+    depends_on: [master]
+    command: ["./build/dfss", "node", "9001", "9000", "/state"]
+    volumes:
+      - node1data:/state
+  node2:
+    image: dfss-local
+    depends_on: [master]
+    command: ["./build/dfss", "node", "9002", "9000", "/state"]
+    volumes:
+      - node2data:/state
+  node3:
+    image: dfss-local
+    depends_on: [master]
+    command: ["./build/dfss", "node", "9003", "9000", "/state"]
+    volumes:
+      - node3data:/state
+  node4:
+    image: dfss-local
+    depends_on: [master]
+    command: ["./build/dfss", "node", "9004", "9000", "/state"]
+    volumes:
+      - node4data:/state
+  node5:
+    image: dfss-local
+    depends_on: [master]
+    command: ["./build/dfss", "node", "9005", "9000", "/state"]
+    volumes:
+      - node5data:/state
+  client:
+    image: dfss-local
+    profiles: [tools]
+    volumes:
+      - ./exchange:/exchange
+      - healthdata:/app/health_state
+volumes:
+  masterdata:
+  healthdata:
+  node1data:
+  node2data:
+  node3data:
+  node4data:
+  node5data:

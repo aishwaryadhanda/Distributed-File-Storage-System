@@ -1,0 +1,46 @@
+# Build files
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+*.o
+*.out
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Healthcare data and credentials
+health_state/
+*.db
+*.sqlite
+*.sqlite3
+*.key
+.env
+.env.*
+*.pem
+
+# Storage data
+data/
+state/
+metadata.txt
+*.wal
+*.wal.*
+*.bin
+
+# Local test files
+exchange/*
+!exchange/.keep
+
+# Backups
+final_backup/
+*.zip
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
